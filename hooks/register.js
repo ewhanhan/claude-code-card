@@ -92,6 +92,8 @@ const getsCard = ({ isClosed, language, source }, viewport) => {
 	return !isPlainText(language) || viewport === void 0 || fits(source, viewport.columns);
 };
 // src/copy-button.tsx
+const COPY_ICON = "⧉";
+const NERD_FONT_COPY_ICON = "";
 const write = (icon, label, showLabels) => showLabels ? ` ${icon} ${label} ` : ` ${icon} `;
 /**
 * A button that turns into "copied" after a press.
@@ -100,7 +102,8 @@ const write = (icon, label, showLabels) => showLabels ? ` ${icon} ${label} ` : `
 * "Copied" is filled in the same way. The button always has at least the width of
 * "copied", so that a long command beside it doesn't wrap anew after a press.
 */
-const CopyButton = ({ elements: { Box, Button, Text }, id, isCopied, label, onPress, showLabels }) => {
+const CopyButton = ({ elements: { Box, Button, Text }, id, isCopied, label, onPress, showLabels, useNerdFont }) => {
+	const icon = useNerdFont ? NERD_FONT_COPY_ICON : COPY_ICON;
 	const copied = write("✓", "copied", showLabels);
 	return /* @__PURE__ */ h(Box, {
 		justifyContent: "flex-end",
@@ -115,7 +118,7 @@ const CopyButton = ({ elements: { Box, Button, Text }, id, isCopied, label, onPr
 			dimColor: false
 		},
 		key: id,
-		label: write("⧉", label, showLabels),
+		label: write(icon, label, showLabels),
 		onPress,
 		plain: true
 	}));
@@ -992,7 +995,8 @@ function object(shape, params) {
 // src/settings.ts
 const settingsSchema = /* @__PURE__ */ object({
 	enabled: /* @__PURE__ */ boolean(),
-	showLabels: /* @__PURE__ */ boolean()
+	showLabels: /* @__PURE__ */ boolean(),
+	useNerdFont: /* @__PURE__ */ boolean()
 });
 /**
 * Reads what people set in `/config`. The keys match `userConfig` in
@@ -7827,7 +7831,7 @@ const splitCommands = (language, source) => {
 * but the state stays. So the start of a session clears it.
 */
 const register = (on, options) => {
-	const { enabled: isEnabled, showLabels } = readSettings(options);
+	const { enabled: isEnabled, showLabels, useNerdFont } = readSettings(options);
 	if (!isEnabled) return;
 	on("session.start", async ($, e, next) => {
 		await clearCopied($);
@@ -7852,7 +7856,8 @@ const register = (on, options) => {
 						text
 					});
 				},
-				showLabels
+				showLabels,
+				useNerdFont
 			});
 		};
 		const drawLine = ({ kind, text }, index) => kind === "note" ? /* @__PURE__ */ h(Note, {
