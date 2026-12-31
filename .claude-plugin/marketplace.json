@@ -10,11 +10,11 @@
       "name": "code-card",
       "displayName": "Code card",
       "description": "Puts a copy button on each code block, and on each command in it.",
-      "homepage": "https://github.com/ewhanhan/claude-code-card#readme",
+      "homepage": "https://github.com/ewhanhan/estack-plugins/tree/main/plugins/code-card#readme",
       "source": {
         "source": "url",
-        "url": "https://github.com/ewhanhan/claude-code-card.git",
-        "ref": "release"
+        "url": "https://github.com/ewhanhan/estack-plugins.git",
+        "ref": "release/code-card"
       }
     }
   ]

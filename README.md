@@ -1,5 +1,7 @@
 # Code card
 
+> This mod has moved to [estack-plugins](https://github.com/ewhanhan/estack-plugins/tree/main/plugins/code-card). Install it from there. If you installed it from this repository, you still get updates, and don't have to change anything.
+
 A mod for [Claude Code](https://code.claude.com/docs/en/overview) that puts copy buttons on the code blocks in Claude's replies. In a shell block, each command gets its own button.
 
 <picture>
